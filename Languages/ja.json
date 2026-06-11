@@ -1,0 +1,4 @@
+{
+  "Name": "PaddleOCR-VL",
+  "Description": "ローカル PaddleOCR-VL-1.6 GGUF OCR プラグイン、エリアハイライトとエリア翻訳に対応"
+}

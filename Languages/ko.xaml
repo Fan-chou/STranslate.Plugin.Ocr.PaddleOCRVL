@@ -1,0 +1,17 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode">OCR 모드</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode_Description">위치 인식 (Spotting) 영역 강조 지원; 레이아웃 인식 (OCR:) Markdown 출력</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode_On">위치 인식 (Spotting)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode_Off">레이아웃 인식 (OCR:)</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_MaxTokens">최대 Tokens</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_MaxTokens_Description">모델이 한 번의 추론에서 출력할 수 있는 최대 토큰 수</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_Timeout">타임아웃 (초)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_Timeout_Description">모델 응답을 기다리는 최대 시간 (초)</sys:String>
+
+</ResourceDictionary>

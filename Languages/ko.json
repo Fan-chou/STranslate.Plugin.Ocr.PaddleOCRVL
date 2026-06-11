@@ -1,0 +1,4 @@
+{
+  "Name": "PaddleOCR-VL",
+  "Description": "로컬 PaddleOCR-VL-1.6 GGUF OCR 플러그인, 영역 강조 및 영역 번역 지원"
+}

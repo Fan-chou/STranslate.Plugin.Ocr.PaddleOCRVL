@@ -1,0 +1,10 @@
+{
+  "PluginID": "f8e2a1b3c4d56789ab01cd23ef456789",
+  "Name": "PaddleOCR-VL",
+  "Description": "本地 PaddleOCR-VL-1.6 GGUF OCR 插件，支持选区高亮和区域翻译",
+  "Author": "STranslate",
+  "Version": "1.0.0",
+  "Website": "https://github.com/STranslate/STranslate.Plugin.Ocr.PaddleOCRVL",
+  "ExecuteFileName": "STranslate.Plugin.Ocr.PaddleOCRVL.dll",
+  "IconPath": "icon.png"
+}

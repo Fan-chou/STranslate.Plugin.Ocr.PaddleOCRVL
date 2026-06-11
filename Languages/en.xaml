@@ -1,0 +1,17 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode">OCR Mode</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode_Description">Spotting mode supports region highlighting; OCR: mode outputs plain Markdown</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode_On">Spotting (with coordinates)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode_Off">OCR: (Markdown output)</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_MaxTokens">Max Tokens</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_MaxTokens_Description">Maximum number of tokens the model can output per inference</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_Timeout">Timeout (seconds)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_Timeout_Description">Maximum time to wait for model response (seconds)</sys:String>
+
+</ResourceDictionary>

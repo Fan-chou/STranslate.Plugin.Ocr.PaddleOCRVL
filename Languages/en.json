@@ -1,0 +1,4 @@
+{
+  "Name": "PaddleOCR-VL",
+  "Description": "Local PaddleOCR-VL-1.6 GGUF OCR plugin with region highlighting and area translation"
+}

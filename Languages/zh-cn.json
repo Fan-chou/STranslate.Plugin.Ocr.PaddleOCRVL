@@ -1,0 +1,4 @@
+{
+  "Name": "PaddleOCR-VL",
+  "Description": "本地 PaddleOCR-VL-1.6 GGUF OCR 插件，支持选区高亮和区域翻译"
+}

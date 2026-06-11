@@ -1,0 +1,17 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode">OCR 模式</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode_Description">定位识别 (Spotting) 支持选区高亮；排版识别 (OCR:) 输出纯 Markdown</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode_On">定位识别 (Spotting)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_OcrMode_Off">排版识别 (OCR:)</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_MaxTokens">最大 Tokens</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_MaxTokens_Description">模型单次推理输出的最大 token 数量</sys:String>
+
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_Timeout">超时 (秒)</sys:String>
+    <sys:String x:Key="STranslate_Plugin_Ocr_PaddleOCRVL_Timeout_Description">等待模型响应的最大时间（秒）</sys:String>
+
+</ResourceDictionary>

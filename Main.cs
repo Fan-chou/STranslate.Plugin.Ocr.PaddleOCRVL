@@ -2,7 +2,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using STranslate.Plugin.Ocr.PaddleOCRVL.View;
 using STranslate.Plugin.Ocr.PaddleOCRVL.ViewModel;
 using System.Collections.ObjectModel;
-using System.IO;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Windows.Controls;
@@ -56,6 +55,8 @@ public partial class Main : ObservableObject, IOcrPlugin, ILlm
     }
 
     public void Dispose() => _viewModel?.Dispose();
+
+    public bool SupportBoxPoints() => Settings.UseSpotting;
 
     public string? GetLanguage(LangEnum langEnum) => null;
 
@@ -122,11 +123,13 @@ public partial class Main : ObservableObject, IOcrPlugin, ILlm
     }
 
     /// <summary>
-    /// 解析 Spotting 模式结果：文字 + 8 个 LOC token → 带坐标的 OcrResult
+    /// 解析 Spotting 模式结果：文字 + 8 个 LOC token → 带坐标的 OcrResult（Regions 结构）
     /// </summary>
     private OcrResult ParseSpottingResult(string content, OcrRequest request)
     {
         var result = new OcrResult();
+        var region = new OcrRegion();
+        var paragraph = new OcrParagraph();
         var locPattern = new Regex(@"<\|LOC_(\d+)\|>");
 
         foreach (var line in content.Split('\n'))
@@ -153,16 +156,22 @@ public partial class Main : ObservableObject, IOcrPlugin, ILlm
                 new(coords[6], coords[7]),  // 左下
             };
 
-            result.OcrContents.Add(new OcrContent
+            var ocrContent = new OcrContent
             {
                 Text = text,
                 BoxPoints = DenormalizeCoords(boxPoints, request)
-            });
+            };
+            paragraph.Lines.Add(ocrContent);
         }
 
-        return result.OcrContents.Count > 0
-            ? result
-            : new OcrResult { IsSuccess = false, ErrorMessage = "未检测到文字" };
+        if (paragraph.Lines.Count > 0)
+        {
+            region.Paragraphs.Add(paragraph);
+            result.Regions.Add(region);
+            return result;
+        }
+
+        return new OcrResult().Fail("未检测到文字");
     }
 
     /// <summary>
@@ -171,7 +180,7 @@ public partial class Main : ObservableObject, IOcrPlugin, ILlm
     private static OcrResult ParseOcrResult(string content)
     {
         if (string.IsNullOrWhiteSpace(content))
-            return new OcrResult { IsSuccess = false, ErrorMessage = "未检测到文字" };
+            return new OcrResult().Fail("未检测到文字");
 
         var result = new OcrResult();
         foreach (var line in content.Split('\n'))
@@ -187,32 +196,15 @@ public partial class Main : ObservableObject, IOcrPlugin, ILlm
     /// </summary>
     private static List<BoxPoint> DenormalizeCoords(List<BoxPoint> locPoints, OcrRequest request)
     {
-        // 获取原始图片尺寸
-        var (imgW, imgH) = GetImageDimensions(request.ImageData);
+        var imgW = request.PixelWidth;
+        var imgH = request.PixelHeight;
         if (imgW <= 0 || imgH <= 0)
             return locPoints; // 无法获取尺寸，返回原始坐标
 
         // LOC 值范围为 0~999，直接按比例映射到像素坐标
         return locPoints.Select(p => new BoxPoint(
-            (int)((double)p.X * imgW / 1000),
-            (int)((double)p.Y * imgH / 1000)
+            p.X * imgW / 1000f,
+            p.Y * imgH / 1000f
         )).ToList();
-    }
-
-    /// <summary>
-    /// 从 PNG/JPEG 字节数据获取图片尺寸
-    /// </summary>
-    private static (int Width, int Height) GetImageDimensions(byte[] imageData)
-    {
-        try
-        {
-            using var ms = new MemoryStream(imageData);
-            using var img = System.Drawing.Image.FromStream(ms, false, false);
-            return (img.Width, img.Height);
-        }
-        catch
-        {
-            return (0, 0);
-        }
     }
 }

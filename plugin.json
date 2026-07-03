@@ -3,7 +3,7 @@
   "Name": "PaddleOCR-VL",
   "Description": "本地 PaddleOCR-VL-1.6 GGUF OCR 插件，支持选区高亮和区域翻译",
   "Author": "STranslate",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://github.com/Fan-chou/STranslate.Plugin.Ocr.PaddleOCRVL",
   "ExecuteFileName": "STranslate.Plugin.Ocr.PaddleOCRVL.dll",
   "IconPath": "icon.png"

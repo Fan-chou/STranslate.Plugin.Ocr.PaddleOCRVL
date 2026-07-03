@@ -1,0 +1,46 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build Release
+        run: dotnet build -c Release --no-restore
+
+      - name: Extract version from plugin.json
+        id: version
+        shell: pwsh
+        run: |
+          $json = Get-Content plugin.json | ConvertFrom-Json
+          echo "VERSION=$($json.Version)" >> $env:GITHUB_OUTPUT
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: v${{ steps.version.outputs.VERSION }}
+          body: |
+            ## PaddleOCR-VL v${{ steps.version.outputs.VERSION }}
+
+            ### 安装方式
+            下载 `.spkg` 文件，在 STranslate 设置中导入插件包即可。
+          files: bin/Release/plugins/*.spkg
